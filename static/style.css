@@ -606,3 +606,36 @@ header {
     font-size: 14px;
     font-weight: 600;
 }
+/* =========================
+   QR ROOM CODE
+========================= */
+
+.qr-address {
+    color: red;
+    font-weight: 800;
+    font-size: 14px;
+    margin-top: 12px;
+    letter-spacing: 2px;
+    text-align: center;
+}
+
+
+/* =========================
+   DELETE BUTTON
+========================= */
+
+.delete {
+    border: none;
+    background: transparent;
+    color: red;
+    font-family: inherit;
+    font-weight: 700;
+    font-size: inherit;
+    cursor: pointer;
+    padding: 0;
+    margin-left: 10px;
+}
+
+.delete:hover {
+    text-decoration: underline;
+}
