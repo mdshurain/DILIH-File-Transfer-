@@ -1,0 +1,608 @@
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: 'Inter', sans-serif;
+    background: #0f1020;
+    color: white;
+    min-height: 100vh;
+}
+
+.container {
+    width: 90%;
+    max-width: 1100px;
+    margin: auto;
+    padding: 40px 0;
+}
+
+
+/* =========================
+   HEADER
+========================= */
+
+header {
+    text-align: center;
+    margin-bottom: 45px;
+}
+
+.action-icon {
+    font-size: 48px;
+    margin-bottom: 18px;
+
+    filter:
+        grayscale(100%)
+        drop-shadow(0 0 8px rgba(255,255,255,0.25));
+}
+
+.tagline {
+    color: #aaa;
+    margin-top: 5px;
+
+    font-family: 'Anton', sans-serif;
+
+    text-transform: uppercase;
+    letter-spacing: 2px;
+}
+
+.hot {
+    color: red;
+}
+
+
+/* =========================
+   ACTION BOXES
+========================= */
+
+.actions {
+    display: grid;
+
+    grid-template-columns: 1fr 1fr;
+
+    gap: 30px;
+
+    width: 100%;
+}
+
+
+/* =========================
+   ACTION BOX
+========================= */
+
+.action-box {
+    position: relative;
+    overflow: hidden;
+
+    background:
+        linear-gradient(145deg, #111111, #050505);
+
+    border: 1px solid #333333;
+    border-radius: 22px;
+
+    padding: 45px 30px;
+    min-height: 355px;
+
+    text-align: center;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+
+    box-shadow:
+        inset 0 0 30px rgba(255,255,255,0.02),
+        0 10px 35px rgba(0,0,0,0.5);
+
+    transition:
+        transform 0.3s ease,
+        border-color 0.3s ease,
+        box-shadow 0.3s ease;
+}
+
+
+/* =========================
+   DROP IT
+========================= */
+
+#dropBox {
+    opacity: 1;
+
+    border-color: #777777;
+
+    box-shadow:
+        inset 0 0 30px rgba(255,255,255,0.03),
+        0 0 20px rgba(255,255,255,0.08);
+}
+
+
+/* =========================
+   SEND IT
+========================= */
+
+#sendBox {
+    opacity: 0.45;
+
+    border-color: #292929;
+
+    box-shadow:
+        inset 0 0 30px rgba(255,255,255,0.02),
+        0 10px 35px rgba(0,0,0,0.5);
+}
+#sendBox.ready {
+    opacity: 1;
+
+    border-color: #ffffff;
+
+    box-shadow:
+        inset 0 0 30px rgba(255,255,255,0.04),
+        0 0 12px rgba(255,255,255,0.5),
+        0 0 30px rgba(255,255,255,0.18);
+
+    animation: diamondShine 1.8s ease-in-out infinite alternate;
+}
+
+/* SEND IT AFTER FILE SELECTION */
+
+#sendBox.ready {
+    opacity: 1;
+
+    border: 2px solid white;
+
+    box-shadow:
+        0 0 10px white,
+        0 0 25px white,
+        0 0 50px rgba(255,255,255,0.8);
+
+    animation: diamondShine 1.5s infinite alternate;
+}
+
+
+/* =========================
+   ICON
+========================= */
+
+.action-icon {
+    font-size: 52px;
+
+    margin-bottom: 18px;
+
+    filter:
+        drop-shadow(
+            0 0 10px rgba(255,255,255,0.5)
+        );
+}
+
+
+/* =========================
+   TITLE
+========================= */
+
+.action-title {
+    font-family: 'Anton', sans-serif;
+
+    font-size: 42px;
+
+    letter-spacing: 3px;
+
+    color: white;
+
+    text-shadow:
+        0 0 12px rgba(255,255,255,0.35);
+
+    margin-bottom: 12px;
+}
+
+
+/* =========================
+   DESCRIPTION
+========================= */
+
+.action-description {
+    color: #aaa;
+
+    font-size: 16px;
+
+    margin-bottom: 25px;
+}
+
+
+/* =========================
+   BUTTON
+========================= */
+
+.action-button {
+    display: inline-block;
+
+    background:
+        linear-gradient(
+            135deg,
+            #ffffff,
+            #bdbdbd
+        );
+
+    color: #050505;
+
+    padding: 14px 30px;
+
+    border-radius: 12px;
+
+    border: none;
+
+    font-weight: 800;
+
+    font-size: 16px;
+
+    cursor: pointer;
+
+    transition: 0.25s;
+}
+
+.action-button:hover {
+    transform: translateY(-3px);
+
+    box-shadow:
+        0 0 25px rgba(255,255,255,0.5);
+}
+
+
+/* =========================
+   FILE INPUT
+========================= */
+
+#fileInput {
+    display: none;
+}
+
+
+/* =========================
+   SELECTED FILE
+========================= */
+
+.selected-file {
+    margin-top: 15px;
+
+    color: #00ff88;
+
+    font-weight: 700;
+
+    max-width: 90%;
+
+    overflow: hidden;
+
+    text-overflow: ellipsis;
+
+    white-space: nowrap;
+}
+
+
+/* =========================
+   UPLOAD PROGRESS
+========================= */
+
+.upload-progress {
+    display: none;
+
+    margin-top: 30px;
+
+    width: 100%;
+
+    background: #080808;
+
+    border: 1px solid rgba(255,255,255,0.25);
+
+    border-radius: 15px;
+
+    padding: 20px;
+
+    box-shadow:
+        0 0 25px rgba(255,255,255,0.08);
+}
+
+.progress-info {
+    display: flex;
+
+    justify-content: space-between;
+
+    margin-bottom: 12px;
+
+    font-weight: 700;
+}
+
+.progress-track {
+    position: relative;
+
+    width: 100%;
+
+    height: 14px;
+
+    background: #202020;
+
+    border-radius: 20px;
+}
+
+.progress-bar {
+    width: 0%;
+
+    height: 100%;
+
+    background: white;
+
+    border-radius: 20px;
+
+    box-shadow:
+        0 0 10px white,
+        0 0 20px white;
+
+    transition: width 0.1s linear;
+}
+
+.cyclist {
+    position: absolute;
+
+    left: 0%;
+
+    top: 50%;
+
+    transform:
+        translate(-50%, -50%);
+
+    font-size: 28px;
+
+    transition: left 0.1s linear;
+}
+
+.progress-size {
+    margin-top: 12px;
+
+    color: #aaa;
+
+    text-align: right;
+}
+
+
+/* =========================
+   YOUR FILES
+========================= */
+
+.files {
+    margin-top: 45px;
+}
+
+.files h2 {
+    font-family: 'Anton', sans-serif;
+
+    font-size: 32px;
+
+    letter-spacing: 2px;
+}
+
+.no-files {
+    color: #777;
+
+    margin-top: 15px;
+}
+
+
+/* =========================
+   FILE CARD
+========================= */
+
+.file-card {
+    background:
+        linear-gradient(
+            135deg,
+            #0d0d0d,
+            #181818
+        );
+
+    border: 1px solid #292929;
+
+    padding: 18px 22px;
+
+    margin-top: 12px;
+
+    border-radius: 14px;
+
+    display: flex;
+
+    justify-content: space-between;
+
+    align-items: center;
+
+    transition: 0.25s;
+}
+
+.file-card:hover {
+    border-color: white;
+
+    box-shadow:
+        0 0 15px rgba(255,255,255,0.12);
+}
+
+.download {
+    color: white;
+
+    text-decoration: none;
+
+    font-weight: bold;
+
+    letter-spacing: 0.5px;
+}
+
+.download:hover {
+    text-shadow:
+        0 0 10px white;
+}
+
+
+/* =========================
+   SHINE
+========================= */
+
+@keyframes diamondShine {
+
+    from {
+        box-shadow:
+            0 0 10px white,
+            0 0 25px rgba(255,255,255,0.5);
+    }
+
+    to {
+        box-shadow:
+            0 0 20px white,
+            0 0 45px white,
+            0 0 70px rgba(255,255,255,0.8);
+    }
+}
+
+
+/* =========================
+   MOBILE
+========================= */
+
+@media (max-width: 700px) {
+
+    .actions {
+        grid-template-columns: 1fr;
+    }
+
+    .action-box {
+        min-height: 330px;
+    }
+
+    .logo {
+        font-size: 45px;
+    }
+
+    .file-card {
+        flex-direction: column;
+
+        align-items: flex-start;
+
+        gap: 12px;
+    }
+}
+/* =========================
+   DILIH HEADER
+========================= */
+
+.site-header {
+    text-align: center;
+    margin-bottom: 55px;
+}
+
+.logo {
+    font-family: 'Anton', sans-serif;
+    font-size: clamp(85px, 12vw, 125px);
+    letter-spacing: 8px;
+    line-height: 0.9;
+    color: #ffffff;
+
+    text-shadow:
+        0 2px 8px rgba(255,255,255,0.25);
+}
+
+.tagline {
+    margin-top: 18px;
+
+    font-family: 'Anton', sans-serif;
+    font-size: clamp(22px, 3vw, 32px);
+
+    letter-spacing: 4px;
+    text-transform: uppercase;
+
+    color: #d0d0d0;
+}
+
+.tagline .hot {
+    color: #ff2020;
+
+    text-shadow:
+        0 0 6px rgba(255,0,0,0.35);
+}
+/* DIAMOND SHINE */
+
+#dropBox.active::after,
+#sendBox.ready::after {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: -120%;
+    width: 60%;
+    height: 100%;
+
+    background: linear-gradient(
+        110deg,
+        transparent,
+        rgba(255,255,255,0.08),
+        rgba(255,255,255,0.35),
+        rgba(255,255,255,0.08),
+        transparent
+    );
+
+    transform: skewX(-20deg);
+    animation: diamondSweep 3s ease-in-out infinite;
+    pointer-events: none;
+}
+
+@keyframes diamondSweep {
+
+    0% {
+        left: -120%;
+    }
+
+    45% {
+        left: 140%;
+    }
+
+    100% {
+        left: 140%;
+    }
+}
+/* =========================
+   QR CODE SECTION
+========================= */
+
+.qr-section {
+    margin-top: 60px;
+    padding: 40px 20px;
+    text-align: center;
+}
+
+.qr-title {
+    font-family: 'Anton', sans-serif;
+    font-size: 32px;
+    letter-spacing: 3px;
+    color: white;
+    margin-bottom: 25px;
+    text-shadow: 0 0 10px rgba(255,255,255,0.3);
+}
+
+.qr-box {
+    display: inline-flex;
+    padding: 18px;
+    background: white;
+    border-radius: 18px;
+    box-shadow: 0 0 25px rgba(255,255,255,0.25);
+}
+
+.qr-box img {
+    width: 220px;
+    height: 220px;
+    display: block;
+}
+
+.qr-description {
+    margin-top: 20px;
+    color: #aaa;
+    font-size: 16px;
+}
+
+.network-url {
+    margin-top: 10px;
+    color: #00ff88;
+    font-size: 14px;
+    font-weight: 600;
+}

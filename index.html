@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>DILIH</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link
+        href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600;700;800;900&display=swap"
+        rel="stylesheet"
+    >
+
+    <link
+        rel="stylesheet"
+        href="{{ url_for('static', filename='style.css') }}"
+    >
+<script src="https://cdn.jsdelivr.net/npm/qrcodejs@1.0.0/qrcode.min.js"></script>
+</head>
+
+
+<body>
+<div class="qr-container">
+
+    <button id="qrButton" class="qr-button">
+        ▦
+    </button>
+
+    <div id="qrPanel" class="qr-panel">
+
+        <div class="qr-title">
+            SCAN TO CONNECT
+        </div>
+
+        <div id="qrcode"></div>
+
+        <div class="qr-address" id="qrAddress">
+    {{ local_url }}
+</div>
+
+    </div>
+
+</div>
+<div class="container">
+
+
+    <!-- =========================
+         HEADER
+    ========================== -->
+
+   <header class="site-header">
+
+    <div class="logo">
+        DILIH
+    </div>
+
+    <div class="tagline">
+        DROP IT LIKE IT'S
+        <span class="hot">HOT</span> 🌶️
+    </div>
+
+</header>
+
+
+    <!-- =========================
+         ACTION BOXES
+    ========================== -->
+
+    <section class="actions">
+
+
+        <!-- DROP IT -->
+
+        <div
+            class="action-box active"
+            id="dropBox"
+        >
+
+            <div class="action-icon">
+                🎤
+            </div>
+
+            <div class="action-title">
+                DROP IT
+            </div>
+
+            <div class="action-description">
+                Drop your files here or choose them from your device.
+            </div>
+
+            <label
+                for="fileInput"
+                class="action-button"
+            >
+                Choose Files
+            </label>
+
+            <input
+                type="file"
+                id="fileInput"
+                multiple
+            >
+
+            <div
+                id="selectedFile"
+                class="selected-file"
+            >
+                No files selected
+            </div>
+
+        </div>
+
+
+        <!-- SEND IT -->
+
+        <div
+            class="action-box"
+            id="sendBox"
+        >
+
+            <div class="action-icon">
+                🤝
+            </div>
+
+            <div class="action-title">
+                SEND IT
+            </div>
+
+            <div class="action-description">
+                Upload your selected files to DILIH.
+            </div>
+
+            <button
+                type="button"
+                class="action-button"
+                id="uploadButton"
+            >
+                Upload
+            </button>
+
+        </div>
+
+    </section>
+
+
+    <!-- =========================
+         UPLOAD PROGRESS
+    ========================== -->
+
+    <div
+        id="uploadProgress"
+        class="upload-progress"
+    >
+
+        <div class="progress-info">
+
+            <span id="uploadStatus">
+                UPLOADING...
+            </span>
+
+            <span id="uploadPercent">
+                0%
+            </span>
+
+        </div>
+
+
+        <div class="progress-track">
+
+            <div
+                id="progressBar"
+                class="progress-bar"
+            ></div>
+
+            <div
+                id="cyclist"
+                class="cyclist"
+            >
+                🚴
+            </div>
+
+        </div>
+
+
+        <div class="progress-size">
+
+            <span id="uploadSize">
+                0 MB / 0 MB
+            </span>
+
+        </div>
+
+    </div>
+
+
+    <!-- =========================
+         YOUR FILES
+    ========================== -->
+
+    <section class="files">
+
+        <h2>
+            YOUR FILES 💎
+        </h2>
+
+        <div id="fileList">
+
+            {% if files %}
+
+                {% for file in files %}
+
+                    <div class="file-card">
+
+                        <span>
+                            {{ file }}
+                        </span>
+
+                        <a
+                            class="download"
+                            href="{{ url_for('download', filename=file) }}"
+                        >
+                            DOWNLOAD
+                        </a>
+
+                    </div>
+
+                {% endfor %}
+
+            {% else %}
+
+                <p class="no-files">
+                    No files uploaded yet.
+                </p>
+
+            {% endif %}
+
+        </div>
+
+    </section>
+
+
+</div>
+
+
+<script
+    src="{{ url_for('static', filename='script.js') }}"
+></script>
+<!-- QR CODE -->
+<section class="qr-section">
+    <div class="qr-title">SCAN TO CONNECT</div>
+
+    <div class="qr-box">
+        <img
+            id="qrCode"
+            src=""
+            alt="DILIH QR Code"
+        >
+    </div>
+
+    <p class="qr-description">
+        Scan this QR code with your phone to open DILIH.
+    </p>
+
+    <p id="networkUrl" class="network-url"></p>
+</section>
+
+<script>
+    const currentHost = window.location.hostname;
+    const dilihUrl = `http://${currentHost}:5000`;
+
+    document.getElementById("qrCode").src =
+        `https://api.qrserver.com/v1/create-qr-code/?size=220x220&data=${encodeURIComponent(dilihUrl)}`;
+
+    document.getElementById("networkUrl").textContent = dilihUrl;
+</script>
+</body>
+
+</html>
