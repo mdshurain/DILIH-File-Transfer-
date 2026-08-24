@@ -38,6 +38,7 @@
 
 <body>
 
+
 <!-- =========================
      QR CODE
 ========================== -->
@@ -247,12 +248,34 @@
                             {{ file }}
                         </span>
 
+
+                        <!-- DOWNLOAD -->
+
                         <a
                             class="download"
                             href="{{ url_for('download', filename=file) }}"
                         >
                             DOWNLOAD
                         </a>
+
+
+                        <!-- DELETE -->
+
+                        <form
+                            action="{{ url_for('delete', filename=file) }}"
+                            method="POST"
+                            style="display: inline;"
+                            onsubmit="return confirm('Delete this file?');"
+                        >
+
+                            <button
+                                type="submit"
+                                class="delete"
+                            >
+                                DELETE
+                            </button>
+
+                        </form>
 
                     </div>
 
@@ -290,22 +313,20 @@
 <script>
 
     /*
-     * Automatically use the URL of the current website.
+     * Automatically use the current website URL.
      *
      * Local:
      * http://localhost:5000
      *
      * Render:
      * https://dilih.onrender.com
-     *
-     * This means we never hardcode :5000 or http:// again.
      */
 
     const dilihUrl = window.location.origin;
 
 
     /*
-     * Show the address underneath the QR code
+     * Show URL underneath QR code
      */
 
     document.getElementById("qrAddress").textContent = dilihUrl;
@@ -332,8 +353,11 @@
      * Open / close QR panel
      */
 
-    const qrButton = document.getElementById("qrButton");
-    const qrPanel = document.getElementById("qrPanel");
+    const qrButton =
+        document.getElementById("qrButton");
+
+    const qrPanel =
+        document.getElementById("qrPanel");
 
 
     qrButton.addEventListener(
