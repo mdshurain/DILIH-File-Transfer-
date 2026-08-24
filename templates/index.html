@@ -63,10 +63,13 @@
 
         <div id="qrcode"></div>
 
+        <!-- ONLY THE CODE -->
         <div
             class="qr-address"
             id="qrAddress"
-        ></div>
+        >
+            {{ room_id }}
+        </div>
 
     </div>
 
@@ -248,8 +251,6 @@
                         </span>
 
 
-                        <!-- DOWNLOAD -->
-
                         <a
                             class="download"
                             href="{{ url_for('download', filename=file, room=room_id) }}"
@@ -257,8 +258,6 @@
                             DOWNLOAD
                         </a>
 
-
-                        <!-- DELETE -->
 
                         <form
                             action="{{ url_for('delete', filename=file, room=room_id) }}"
@@ -297,7 +296,7 @@
 
 
 <!-- =========================
-     JAVASCRIPT
+     MAIN JAVASCRIPT
 ========================== -->
 
 <script
@@ -312,28 +311,11 @@
 <script>
 
     /*
-     * The QR opens the REAL DILIH website
-     * while also carrying the current room.
-     *
-     * Example:
-     *
-     * https://dilih.onrender.com/?room=abc12345
+     * QR opens the actual DILIH website
+     * and joins the current transfer room.
      */
 
-    const currentUrl = window.location.origin;
-
-    const roomId = "{{ room_id }}";
-
-    const dilihUrl =
-        currentUrl + "/?room=" + roomId;
-
-
-    /*
-     * Show URL
-     */
-
-    document.getElementById("qrAddress").textContent =
-        dilihUrl;
+    const dilihUrl = "{{ page_url }}";
 
 
     /*
