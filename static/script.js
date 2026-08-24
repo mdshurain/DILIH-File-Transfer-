@@ -1,3 +1,7 @@
+// =========================
+// ELEMENTS
+// =========================
+
 const dropBox = document.querySelector("#dropBox");
 const sendBox = document.querySelector("#sendBox");
 const fileInput = document.querySelector("#fileInput");
@@ -49,7 +53,9 @@ dropBox.addEventListener("dragover", function (event) {
 
 dropBox.addEventListener("dragleave", function () {
 
-    dropBox.style.borderColor = "white";
+    dropBox.style.borderColor = "";
+
+    dropBox.style.boxShadow = "";
 
 });
 
@@ -61,6 +67,9 @@ dropBox.addEventListener("dragleave", function () {
 dropBox.addEventListener("drop", function (event) {
 
     event.preventDefault();
+
+    dropBox.style.borderColor = "";
+    dropBox.style.boxShadow = "";
 
     const files = Array.from(event.dataTransfer.files);
 
@@ -112,6 +121,7 @@ function handleFiles(files) {
     sendBox.style.opacity = "1";
 
     console.log("SEND IT IS READY");
+
 }
 
 
@@ -142,16 +152,22 @@ function uploadFiles() {
 
     uploadProgress.style.display = "block";
 
-    uploadStatus.textContent = "UPLOADING...";
+    uploadStatus.textContent =
+        "UPLOADING...";
 
-    uploadPercent.textContent = "0%";
+    uploadPercent.textContent =
+        "0%";
 
-    progressBar.style.width = "0%";
+    progressBar.style.width =
+        "0%";
 
-    cyclist.style.left = "0%";
+    cyclist.style.left =
+        "0%";
 
     uploadSize.textContent =
-        "0 MB / " + getTotalSizeMB() + " MB";
+        "0 MB / " +
+        getTotalSizeMB() +
+        " MB";
 
 
     uploadSingleFile(0);
@@ -217,8 +233,10 @@ function uploadSingleFile(index) {
                 percent + "%";
 
 
+            // Keep cyclist inside the track
+
             cyclist.style.left =
-                percent + "%";
+                "calc(" + percent + "% - 12px)";
 
 
             uploadPercent.textContent =
@@ -256,7 +274,7 @@ function uploadSingleFile(index) {
         "load",
         function () {
 
-            if (xhr.status === 200) {
+            if (xhr.status >= 200 && xhr.status < 300) {
 
                 uploadSingleFile(index + 1);
 
@@ -386,7 +404,7 @@ function uploadComplete() {
         "100%";
 
     cyclist.style.left =
-        "100%";
+        "calc(100% - 24px)";
 
     uploadSize.textContent =
         getTotalSizeMB()
@@ -395,8 +413,7 @@ function uploadComplete() {
         + " MB";
 
 
-    // Wait a moment, then refresh
-    // so Flask renders the file list.
+    // Refresh after upload
 
     setTimeout(
         function () {
@@ -408,31 +425,3 @@ function uploadComplete() {
     );
 
 }
-// =========================
-// QR CODE
-// =========================
-
-// =========================
-// QR CODE
-// =========================
-
-const qrButton = document.querySelector("#qrButton");
-const qrPanel = document.querySelector("#qrPanel");
-const qrCode = document.querySelector("#qrcode");
-
-const localURL = document.querySelector("#qrAddress").textContent.trim();
-
-new QRCode(qrCode, {
-    text: localURL,
-    width: 180,
-    height: 180,
-    colorDark: "#000000",
-    colorLight: "#ffffff",
-    correctLevel: QRCode.CorrectLevel.H
-});
-
-qrButton.addEventListener("click", function () {
-
-    qrPanel.classList.toggle("show");
-
-});
