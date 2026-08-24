@@ -54,7 +54,6 @@ dropBox.addEventListener("dragover", function (event) {
 dropBox.addEventListener("dragleave", function () {
 
     dropBox.style.borderColor = "";
-
     dropBox.style.boxShadow = "";
 
 });
@@ -114,13 +113,9 @@ function handleFiles(files) {
     }
 
 
-    // Activate SEND IT
-
     sendBox.classList.add("ready");
 
     sendBox.style.opacity = "1";
-
-    console.log("SEND IT IS READY");
 
 }
 
@@ -152,17 +147,13 @@ function uploadFiles() {
 
     uploadProgress.style.display = "block";
 
-    uploadStatus.textContent =
-        "UPLOADING...";
+    uploadStatus.textContent = "UPLOADING...";
 
-    uploadPercent.textContent =
-        "0%";
+    uploadPercent.textContent = "0%";
 
-    progressBar.style.width =
-        "0%";
+    progressBar.style.width = "0%";
 
-    cyclist.style.left =
-        "0%";
+    cyclist.style.left = "0%";
 
     uploadSize.textContent =
         "0 MB / " +
@@ -232,8 +223,6 @@ function uploadSingleFile(index) {
             progressBar.style.width =
                 percent + "%";
 
-
-            // Keep cyclist inside the track
 
             cyclist.style.left =
                 "calc(" + percent + "% - 12px)";
@@ -317,9 +306,23 @@ function uploadSingleFile(index) {
     // SEND REQUEST
     // =========================
 
+    const room =
+        new URLSearchParams(
+            window.location.search
+        ).get("room");
+
+
+    let uploadUrl = "/upload";
+
+
+    if (room) {
+        uploadUrl += "?room=" + encodeURIComponent(room);
+    }
+
+
     xhr.open(
         "POST",
-        "/upload",
+        uploadUrl,
         true
     );
 
@@ -412,8 +415,6 @@ function uploadComplete() {
         + getTotalSizeMB()
         + " MB";
 
-
-    // Refresh after upload
 
     setTimeout(
         function () {
