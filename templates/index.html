@@ -14,7 +14,11 @@
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
 
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        rel="preconnect"
+        href="https://fonts.gstatic.com"
+        crossorigin
+    >
 
     <link
         href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600;700;800;900&display=swap"
@@ -25,18 +29,33 @@
         rel="stylesheet"
         href="{{ url_for('static', filename='style.css') }}"
     >
-<script src="https://cdn.jsdelivr.net/npm/qrcodejs@1.0.0/qrcode.min.js"></script>
+
+    <!-- QR Code Library -->
+    <script src="https://cdn.jsdelivr.net/npm/qrcodejs@1.0.0/qrcode.min.js"></script>
+
 </head>
 
 
 <body>
+
+<!-- =========================
+     QR CODE
+========================== -->
+
 <div class="qr-container">
 
-    <button id="qrButton" class="qr-button">
+    <button
+        id="qrButton"
+        class="qr-button"
+        type="button"
+    >
         ▦
     </button>
 
-    <div id="qrPanel" class="qr-panel">
+    <div
+        id="qrPanel"
+        class="qr-panel"
+    >
 
         <div class="qr-title">
             SCAN TO CONNECT
@@ -44,13 +63,16 @@
 
         <div id="qrcode"></div>
 
-        <div class="qr-address" id="qrAddress">
-    {{ local_url }}
-</div>
+        <div
+            class="qr-address"
+            id="qrAddress"
+        ></div>
 
     </div>
 
 </div>
+
+
 <div class="container">
 
 
@@ -58,18 +80,18 @@
          HEADER
     ========================== -->
 
-   <header class="site-header">
+    <header class="site-header">
 
-    <div class="logo">
-        DILIH
-    </div>
+        <div class="logo">
+            DILIH
+        </div>
 
-    <div class="tagline">
-        DROP IT LIKE IT'S
-        <span class="hot">HOT</span> 🌶️
-    </div>
+        <div class="tagline">
+            DROP IT LIKE IT'S
+            <span class="hot">HOT</span> 🌶️
+        </div>
 
-</header>
+    </header>
 
 
     <!-- =========================
@@ -252,37 +274,80 @@
 </div>
 
 
+<!-- =========================
+     MAIN JAVASCRIPT
+========================== -->
+
 <script
     src="{{ url_for('static', filename='script.js') }}"
 ></script>
-<!-- QR CODE -->
-<section class="qr-section">
-    <div class="qr-title">SCAN TO CONNECT</div>
 
-    <div class="qr-box">
-        <img
-            id="qrCode"
-            src=""
-            alt="DILIH QR Code"
-        >
-    </div>
 
-    <p class="qr-description">
-        Scan this QR code with your phone to open DILIH.
-    </p>
-
-    <p id="networkUrl" class="network-url"></p>
-</section>
+<!-- =========================
+     QR CODE SCRIPT
+========================== -->
 
 <script>
-    const currentHost = window.location.hostname;
-    const dilihUrl = `http://${currentHost}:5000`;
 
-    document.getElementById("qrCode").src =
-        `https://api.qrserver.com/v1/create-qr-code/?size=220x220&data=${encodeURIComponent(dilihUrl)}`;
+    /*
+     * Automatically use the URL of the current website.
+     *
+     * Local:
+     * http://localhost:5000
+     *
+     * Render:
+     * https://dilih.onrender.com
+     *
+     * This means we never hardcode :5000 or http:// again.
+     */
 
-    document.getElementById("networkUrl").textContent = dilihUrl;
+    const dilihUrl = window.location.origin;
+
+
+    /*
+     * Show the address underneath the QR code
+     */
+
+    document.getElementById("qrAddress").textContent = dilihUrl;
+
+
+    /*
+     * Generate QR code
+     */
+
+    new QRCode(
+        document.getElementById("qrcode"),
+        {
+            text: dilihUrl,
+            width: 180,
+            height: 180,
+            colorDark: "#000000",
+            colorLight: "#ffffff",
+            correctLevel: QRCode.CorrectLevel.H
+        }
+    );
+
+
+    /*
+     * Open / close QR panel
+     */
+
+    const qrButton = document.getElementById("qrButton");
+    const qrPanel = document.getElementById("qrPanel");
+
+
+    qrButton.addEventListener(
+        "click",
+        function () {
+
+            qrPanel.classList.toggle("show");
+
+        }
+    );
+
 </script>
+
+
 </body>
 
 </html>
