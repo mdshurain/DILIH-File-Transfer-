@@ -30,7 +30,6 @@
         href="{{ url_for('static', filename='style.css') }}"
     >
 
-    <!-- QR Code Library -->
     <script src="https://cdn.jsdelivr.net/npm/qrcodejs@1.0.0/qrcode.min.js"></script>
 
 </head>
@@ -253,7 +252,7 @@
 
                         <a
                             class="download"
-                            href="{{ url_for('download', filename=file) }}"
+                            href="{{ url_for('download', filename=file, room=room_id) }}"
                         >
                             DOWNLOAD
                         </a>
@@ -262,7 +261,7 @@
                         <!-- DELETE -->
 
                         <form
-                            action="{{ url_for('delete', filename=file) }}"
+                            action="{{ url_for('delete', filename=file, room=room_id) }}"
                             method="POST"
                             style="display: inline;"
                             onsubmit="return confirm('Delete this file?');"
@@ -298,7 +297,7 @@
 
 
 <!-- =========================
-     MAIN JAVASCRIPT
+     JAVASCRIPT
 ========================== -->
 
 <script
@@ -307,33 +306,38 @@
 
 
 <!-- =========================
-     QR CODE SCRIPT
+     QR CODE
 ========================== -->
 
 <script>
 
     /*
-     * Automatically use the current website URL.
+     * The QR opens the REAL DILIH website
+     * while also carrying the current room.
      *
-     * Local:
-     * http://localhost:5000
+     * Example:
      *
-     * Render:
-     * https://dilih.onrender.com
+     * https://dilih.onrender.com/?room=abc12345
      */
 
-    const dilihUrl = window.location.origin;
+    const currentUrl = window.location.origin;
+
+    const roomId = "{{ room_id }}";
+
+    const dilihUrl =
+        currentUrl + "/?room=" + roomId;
 
 
     /*
-     * Show URL underneath QR code
+     * Show URL
      */
 
-    document.getElementById("qrAddress").textContent = dilihUrl;
+    document.getElementById("qrAddress").textContent =
+        dilihUrl;
 
 
     /*
-     * Generate QR code
+     * Generate QR
      */
 
     new QRCode(
@@ -350,7 +354,7 @@
 
 
     /*
-     * Open / close QR panel
+     * QR panel
      */
 
     const qrButton =
