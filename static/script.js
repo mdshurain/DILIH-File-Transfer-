@@ -147,13 +147,17 @@ function uploadFiles() {
 
     uploadProgress.style.display = "block";
 
-    uploadStatus.textContent = "UPLOADING...";
+    uploadStatus.textContent =
+        "UPLOADING...";
 
-    uploadPercent.textContent = "0%";
+    uploadPercent.textContent =
+        "0%";
 
-    progressBar.style.width = "0%";
+    progressBar.style.width =
+        "0%";
 
-    cyclist.style.left = "0%";
+    cyclist.style.left =
+        "0%";
 
     uploadSize.textContent =
         "0 MB / " +
@@ -312,12 +316,9 @@ function uploadSingleFile(index) {
         ).get("room");
 
 
-    let uploadUrl = "/upload";
-
-
-    if (room) {
-        uploadUrl += "?room=" + encodeURIComponent(room);
-    }
+    let uploadUrl =
+        "/upload?room=" +
+        encodeURIComponent(room);
 
 
     xhr.open(
